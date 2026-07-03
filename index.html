@@ -1,0 +1,1329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Principles of Genetic Inheritance — Secure Exam</title>
+<style>
+  /* ============================================================
+     CLASSIC ACADEMIC THEME  ·  Times New Roman throughout
+     Palette: navy #1a2b4a · gold #b8860b · ivory #fdfcf7
+     ============================================================ */
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    font-family: "Times New Roman", Times, serif;
+    background: #fdfcf7;
+    color: #232a35;
+    font-size: 17px;
+    line-height: 1.5;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+  }
+  /* disable text selection / copy during exam */
+  .no-select { -webkit-user-select: none; -moz-user-select: none; user-select: none; }
+
+  /* ---------- Banner ---------- */
+  .banner {
+    background: #1a2b4a;
+    color: #fdfcf7;
+    border-bottom: 4px double #b8860b;
+    padding: 14px 22px;
+  }
+  .banner h1 {
+    font-size: 1.5rem;
+    letter-spacing: 0.5px;
+    color: #f4e4bc;
+    font-weight: bold;
+  }
+  .banner .sub {
+    font-size: 0.92rem;
+    color: #c9d3e2;
+    margin-top: 2px;
+  }
+  .gold-rule { height: 2px; background: linear-gradient(90deg, transparent, #b8860b, transparent); margin: 10px 0; }
+
+  /* ---------- Layout ---------- */
+  .wrap { max-width: 880px; margin: 0 auto; padding: 22px 18px 60px; }
+
+  /* ---------- Cover screen ---------- */
+  .crest { text-align: center; font-size: 2.6rem; letter-spacing: 6px; color: #b8860b; margin: 6px 0 2px; }
+  .crest small { display:block; font-size: 0.8rem; letter-spacing: 3px; color:#8a7340; font-style: italic; }
+  .card {
+    background: #fff;
+    border: 1px solid #d8d2c2;
+    border-top: 3px solid #1a2b4a;
+    padding: 26px 28px;
+    margin-top: 16px;
+    box-shadow: 0 2px 10px rgba(26,43,74,0.07);
+  }
+  .meta-table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 0.98rem; }
+  .meta-table td { padding: 7px 10px; border: 1px solid #d8d2c2; }
+  .meta-table td.k { background: #f3eedf; font-weight: bold; width: 34%; color:#1a2b4a; }
+  .instr { background:#f7f3e8; border-left:4px solid #b8860b; padding:12px 16px; margin:14px 0; font-size:0.95rem; }
+  .instr h3 { color:#1a2b4a; font-size:1.02rem; margin-bottom:6px; }
+  .instr ul { margin-left: 20px; }
+  .instr li { margin: 3px 0; }
+
+  label.field { display:block; font-weight:bold; color:#1a2b4a; margin: 10px 0 4px; font-size:0.95rem; }
+  input[type=text], textarea, select {
+    width: 100%; font-family: "Times New Roman", Times, serif; font-size: 1rem;
+    padding: 9px 11px; border: 1px solid #b9b2a0; border-radius: 3px; background:#fff; color:#232a35;
+  }
+  textarea { resize: vertical; min-height: 90px; }
+  input:focus, textarea:focus, select:focus { outline: 2px solid #b8860b; outline-offset: 0; border-color:#b8860b; }
+
+  .pledge { display:flex; gap:10px; align-items:flex-start; background:#f7f3e8; padding:12px 14px; border:1px solid #d8c98a; margin:16px 0; cursor:pointer; }
+  .pledge input { width:auto; margin-top:3px; transform: scale(1.25); accent-color:#1a2b4a; }
+  .pledge span { font-size:0.92rem; }
+
+  /* ---------- Buttons ---------- */
+  .btn {
+    font-family: "Times New Roman", Times, serif; font-size: 1.02rem;
+    background: #1a2b4a; color: #f4e4bc; border: 1px solid #b8860b;
+    padding: 11px 26px; cursor: pointer; border-radius: 3px; letter-spacing:0.5px;
+    transition: background .15s, transform .05s;
+  }
+  .btn:hover { background: #243a63; }
+  .btn:active { transform: translateY(1px); }
+  .btn:disabled { background:#8a93a6; border-color:#b9b2a0; cursor:not-allowed; color:#e3e6ee; }
+  .btn.gold { background:#b8860b; color:#1a2b4a; border-color:#1a2b4a; font-weight:bold; }
+  .btn.gold:hover { background:#d4a017; }
+  .btn.ghost { background:transparent; color:#1a2b4a; border:1px solid #1a2b4a; }
+  .btn-row { display:flex; justify-content:flex-end; gap:10px; margin-top:18px; }
+
+  /* ---------- Exam header (sticky) ---------- */
+  .exam-header {
+    position: sticky; top: 0; z-index: 50;
+    background: #1a2b4a; color:#fdfcf7;
+    border-bottom: 3px solid #b8860b;
+    padding: 8px 18px;
+  }
+  .exam-header-inner { max-width:880px; margin:0 auto; display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; }
+  .timer {
+    font-family:"Times New Roman", Times, serif; font-size: 1.55rem; font-weight: bold;
+    letter-spacing: 2px; color:#f4e4bc; background:rgba(255,255,255,0.06);
+    padding: 2px 14px; border:1px solid #b8860b; border-radius:3px; min-width:104px; text-align:center;
+  }
+  .timer.warn { color:#ffd27a; }
+  .timer.danger { color:#ff9a9a; animation: pulse 1s infinite; }
+  @keyframes pulse { 50% { opacity: 0.55; } }
+  .hdr-meta { font-size: 0.86rem; color:#c9d3e2; }
+  .hdr-meta b { color:#f4e4bc; }
+  .viol-pill { font-size:0.8rem; background:#6e2b2b; color:#ffdada; padding:2px 9px; border-radius:10px; border:1px solid #b86a6a; }
+
+  /* ---------- Question card ---------- */
+  .qtag { display:inline-block; font-size:0.74rem; font-weight:bold; letter-spacing:0.5px; padding:2px 9px; border-radius:10px; margin-right:5px; }
+  .qtag.sec { background:#1a2b4a; color:#f4e4bc; }
+  .qtag.bloom { background:#e9e2cc; color:#5a4a16; border:1px solid #c9bd8a; }
+  .qtag.ksa { background:#e3e9f2; color:#1a2b4a; border:1px solid #b9c6db; }
+  .qtag.marks { background:#b8860b; color:#1a2b4a; }
+  .qnum { color:#8a7340; font-weight:bold; font-size:0.9rem; letter-spacing:1px; }
+  .prompt { font-size: 1.12rem; margin: 8px 0 16px; line-height:1.5; }
+
+  /* MCQ options */
+  .opt { display:flex; gap:12px; align-items:flex-start; padding:11px 13px; border:1px solid #d8d2c2; border-radius:4px; margin:8px 0; cursor:pointer; background:#fff; transition: background .12s, border-color .12s; }
+  .opt:hover { background:#f7f3e8; border-color:#b8860b; }
+  .opt input { margin-top:4px; transform: scale(1.3); accent-color:#1a2b4a; }
+  .opt .letter { font-weight:bold; color:#1a2b4a; min-width:18px; }
+  .opt.selected { background:#eef3fb; border-color:#1a2b4a; }
+  .opt.selected .letter { color:#b8860b; }
+
+  /* passage */
+  .passage { background:#f7f3e8; border-left:4px solid #b8860b; padding:14px 18px; font-size:1.02rem; margin:10px 0 16px; line-height:1.7; }
+  .passage .blk { display:inline-block; min-width:120px; border-bottom:2px solid #8a7340; text-align:center; color:#8a7340; font-style:italic; padding:0 6px; }
+  .passage .blk.active { border-color:#1a2b4a; color:#1a2b4a; font-style:normal; background:#eef3fb; border-bottom:2px solid #b8860b; }
+  .blank-input { max-width: 240px; }
+
+  /* Punnett square */
+  .punnett { border-collapse: collapse; margin: 10px 0 6px; }
+  .punnett caption { caption-side: top; font-style:italic; font-size:0.9rem; color:#5a4a16; margin-bottom:5px; text-align:left; }
+  .punnett th, .punnett td { border: 2px solid #1a2b4a; width: 110px; height: 56px; text-align:center; vertical-align:middle; font-size:1rem; }
+  .punnett th { background:#1a2b4a; color:#f4e4bc; font-weight:bold; }
+  .punnett th.corner { background:#b8860b; color:#1a2b4a; }
+  .punnett td.gam { background:#e9e2cc; font-weight:bold; color:#1a2b4a; }
+  .punnett td.empty { background:#f3eedf; }
+  .punnett td .geno { font-weight:bold; font-size:1.05rem; }
+  .punnett td .gtype { display:block; font-size:0.78rem; color:#5a4a16; font-style:italic; margin-top:2px; }
+  .punnett-in { width: 92px; text-align:center; font-size:1rem; padding:5px; }
+
+  .field-pair { display:flex; gap:16px; flex-wrap:wrap; }
+  .field-pair > div { flex:1; min-width:200px; }
+
+  .helper { font-size:0.85rem; color:#6a6a6a; font-style:italic; margin-top:4px; }
+
+  /* ---------- Violation banner ---------- */
+  #vioBanner {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+    background: #6e2b2b; color: #ffeaea; text-align:center;
+    padding: 10px; font-weight:bold; letter-spacing:0.4px; font-size:0.98rem;
+    border-bottom: 2px solid #b86a6a;
+    transform: translateY(-120%); transition: transform .3s ease;
+  }
+  #vioBanner.show { transform: translateY(0); }
+
+  /* ---------- Results ---------- */
+  .score-ring { text-align:center; margin: 10px 0 4px; }
+  .score-big { font-size: 3.4rem; font-weight:bold; color:#1a2b4a; line-height:1; }
+  .score-big .pct { font-size:1.3rem; color:#b8860b; }
+  .score-lbl { letter-spacing:2px; color:#8a7340; font-size:0.82rem; }
+  .res-grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(150px,1fr)); gap:12px; margin:16px 0; }
+  .res-tile { background:#f7f3e8; border:1px solid #d8c98a; border-top:3px solid #b8860b; padding:12px 14px; text-align:center; }
+  .res-tile .v { font-size:1.5rem; font-weight:bold; color:#1a2b4a; }
+  .res-tile .l { font-size:0.8rem; color:#6a6a6a; letter-spacing:0.5px; }
+
+  table.data { width:100%; border-collapse: collapse; margin:12px 0; font-size:0.92rem; }
+  table.data th, table.data td { border:1px solid #cfc7b3; padding:7px 9px; vertical-align:top; }
+  table.data th { background:#1a2b4a; color:#f4e4bc; text-align:left; }
+  table.data tr:nth-child(even) td { background:#faf7ee; }
+
+  .ok { color:#1f6b2e; font-weight:bold; }
+  .no { color:#8a2b2b; font-weight:bold; }
+  .partial { color:#a06a00; font-weight:bold; }
+
+  details { border:1px solid #d8d2c2; border-radius:4px; margin:8px 0; background:#fff; }
+  summary { cursor:pointer; padding:9px 13px; font-weight:bold; color:#1a2b4a; background:#f3eedf; }
+  details[open] summary { border-bottom:1px solid #d8d2c2; }
+  .rev-body { padding: 10px 14px; }
+  .rev-body .rp { font-size:1rem; margin-bottom:6px; }
+  .rev-table th, .rev-table td { font-size:0.9rem; }
+
+  .footer-note { font-size:0.82rem; color:#8a7340; font-style:italic; text-align:center; margin-top:26px; border-top:1px solid #d8d2c2; padding-top:10px; }
+  .hidden { display:none !important; }
+  .progress-track { height:5px; background:#e9e2cc; border-radius:3px; overflow:hidden; margin-top:6px; }
+  .progress-fill { height:100%; background:linear-gradient(90deg,#b8860b,#1a2b4a); width:0%; transition:width .3s; }
+
+  @media (max-width:560px){
+    body{font-size:16px;}
+    .banner h1{font-size:1.2rem;}
+    .prompt{font-size:1.04rem;}
+    .timer{font-size:1.25rem;}
+    .field-pair > div{min-width:100%;}
+  }
+</style>
+</head>
+<body class="no-select">
+
+<div id="vioBanner" class="no-select">⚠ Integrity alert: you left the exam window. This action has been logged.</div>
+
+<!-- ===================================================== SCREEN 1: COVER ===================================================== -->
+<section id="screenCover">
+  <div class="banner">
+    <div class="banner-inner" style="max-width:880px;margin:0 auto;">
+      <h1>◆ PRINCIPLES OF GENETIC INHERITANCE ◆</h1>
+      <div class="sub">Laws of Genetics &amp; The Genetic Blueprint — Patterns of Inheritance · Grade 9 Science · Module 2 (Lessons 5–8)</div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="crest">§ § §<small>Springer Nature Academic Assessment Series</small></div>
+
+    <div class="card">
+      <table class="meta-table">
+        <tr><td class="k">Course</td><td>Grade 9 Science — Biology</td></tr>
+        <tr><td class="k">Module</td><td>2 (Lessons 5–8)</td></tr>
+        <tr><td class="k">Time Allowed</td><td>20 minutes (auto-timed)</td></tr>
+        <tr><td class="k">Maximum Marks</td><td>20</td></tr>
+        <tr><td class="k">Sections</td><td>A · Multiple Choice &nbsp;|&nbsp; B · Gap-Fill &nbsp;|&nbsp; C · Data Analysis &nbsp;|&nbsp; D · Critical Thinking</td></tr>
+      </table>
+
+      <div class="instr">
+        <h3>📋 General Instructions</h3>
+        <ul>
+          <li>This is a <b>secure, forward-only</b> online exam. You <b>cannot return</b> to a previous question — answer each one before moving on.</li>
+          <li>The 20-minute timer begins when you click <b>Start Exam</b>. When time expires, the exam submits automatically.</li>
+          <li>Switching tabs, leaving fullscreen, copying, or opening other windows will be <b>logged</b> as integrity violations.</li>
+          <li>Section A: choose one option (A–D). Section B: type exactly ONE word per blank.</li>
+          <li>Section C: analyse the Punnett square. Section D: write structured analytical responses.</li>
+        </ul>
+      </div>
+
+      <label class="field" for="stName">Student Full Name</label>
+      <input type="text" id="stName" placeholder="e.g., Aisha Rahman" autocomplete="off">
+
+      <label class="field" for="stRoll">Roll Number / Class</label>
+      <input type="text" id="stRoll" placeholder="e.g., 9-A · Roll 14" autocomplete="off">
+
+      <label class="pledge">
+        <input type="checkbox" id="pledge">
+        <span><b>Academic Integrity Declaration:</b> I confirm that I will complete this assessment independently, will not navigate away from the exam window, will not consult any person, device, website, or notes, and understand that all such activity is logged. I understand the timer cannot be paused once started.</span>
+      </label>
+
+      <div class="btn-row">
+        <button class="btn gold" id="startBtn" disabled>Start Exam ▸</button>
+      </div>
+    </div>
+    <div class="footer-note">© Academic Assessment · For authorised student use only.</div>
+  </div>
+</section>
+
+<!-- ===================================================== SCREEN 2: EXAM ===================================================== -->
+<section id="screenExam" class="hidden">
+  <div class="exam-header no-select">
+    <div class="exam-header-inner">
+      <div>
+        <div class="hdr-meta"><b id="hdrName">Student</b> · Principles of Genetic Inheritance</div>
+        <div class="progress-track" style="width:160px;"><div class="progress-fill" id="progFill"></div></div>
+      </div>
+      <div style="display:flex; align-items:center; gap:14px;">
+        <span class="viol-pill hidden" id="violPill">⚠ Violations: 0</span>
+        <span class="hdr-meta">Q <b id="hdrQ">1</b> / 15</span>
+        <span class="timer" id="timer">20:00</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="card" id="qCard"></div>
+    <div class="btn-row">
+      <button class="btn gold" id="nextBtn">Next ▸</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================== SCREEN 3: RESULTS ===================================================== -->
+<section id="screenResults" class="hidden">
+  <div class="banner">
+    <div style="max-width:880px;margin:0 auto;">
+      <h1>◆ EXAM COMPLETED ◆</h1>
+      <div class="sub">Grading Report — Principles of Genetic Inheritance</div>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="card" id="resultsCard"></div>
+  </div>
+</section>
+
+<script>
+"use strict";
+/* ==========================================================================================
+   1.  QUESTION BANK + ANSWER KEY  (embedded; source is readable by a determined student —
+       this static file is a deterrent + audit trail, not airtight server-side proctoring)
+   ========================================================================================== */
+
+const PASSAGE_B =
+  "The physical build of an organism is governed by an underlying hierarchy. Within the human " +
+  "body, trillions of complex [6] contain a nucleus that houses long chains of structured DNA " +
+  "called [7]. Along these structures lie hundreds to thousands of [8], each a specific section " +
+  "of DNA encoding one trait. Alternative forms of a gene are called [9]; during meiosis, they " +
+  "segregate so each gamete carries only one. When two parents contribute genetic material " +
+  "through [10] reproduction, the offspring are similar but non-identical — introducing genetic " +
+  "diversity.";
+
+const QUESTIONS = [
+  /* -------- SECTION A: MCQ -------- */
+  { id:1, section:'A', type:'mcq', marks:1, blooms:'Remembering', ksa:'Knowledge (K)',
+    prompt:"According to Mendel's Law of Segregation, what occurs during gamete formation via meiosis?",
+    options:{ A:"Alleles remain bound together permanently.",
+              B:"Alleles separate so each gamete carries only one allele per gene.",
+              C:"Dominant alleles replicate while recessive alleles disintegrate.",
+              D:"Chromosomes align in a non-random, fixed sequence." },
+    correct:'B',
+    explanation:"Law of Segregation: alleles separate during meiosis so each gamete carries one allele per gene.",
+    concept:"the Law of Segregation",
+    tip:"Revise the Law of Segregation: during meiosis, allele pairs separate so each gamete receives only ONE allele per gene." },
+
+  { id:2, section:'A', type:'mcq', marks:1, blooms:'Understanding', ksa:'Knowledge (K)',
+    prompt:"Which cross type is structurally required to demonstrate the Law of Independent Assortment?",
+    options:{ A:"Monohybrid cross involving a single trait.",
+              B:"Test cross with a homozygous recessive parent only.",
+              C:"Dihybrid or higher-order crosses involving multiple distinct traits.",
+              D:"Pure-breeding parental generation cross exclusively." },
+    correct:'C',
+    explanation:"Independent Assortment requires tracking ≥2 traits; only dihybrid/higher crosses reveal random allele combination.",
+    concept:"the requirements for demonstrating Independent Assortment",
+    tip:"Independent Assortment is only visible when TWO or more traits are tracked at once (a dihybrid or higher cross)." },
+
+  { id:3, section:'A', type:'mcq', marks:1, blooms:'Understanding', ksa:'Skills (S)',
+    prompt:"A plant exhibits genotype 'Tt' for height. Which law determines its tall phenotype?",
+    options:{ A:"Law of Independent Assortment", B:"Law of Segregation",
+              C:"Law of Codominance", D:"Law of Dominance" },
+    correct:'D',
+    explanation:"The Law of Dominance explains why Tt is tall — one dominant allele masks the recessive.",
+    concept:"the Law of Dominance",
+    tip:"A heterozygote (Tt) appears tall because of the LAW OF DOMINANCE: the dominant allele masks the recessive one." },
+
+  { id:4, section:'A', type:'mcq', marks:1, blooms:'Remembering', ksa:'Knowledge (K)',
+    prompt:"A cross between Red (RR) × White (rr) yields exclusively Pink (Rr) offspring. This defines:",
+    options:{ A:"Codominance", B:"Incomplete Dominance",
+              C:"Polygenic Inheritance", D:"Environmental Epigenetics" },
+    correct:'B',
+    explanation:"Incomplete Dominance produces a blended phenotype (pink) when neither allele is fully dominant.",
+    concept:"incomplete dominance",
+    tip:"INCOMPLETE DOMINANCE gives a BLENDED phenotype (pink) — neither allele is fully expressed." },
+
+  { id:5, section:'A', type:'mcq', marks:1, blooms:'Applying', ksa:'Skills (S)',
+    prompt:"Human ABO blood typing uses alleles Iᴬ, Iᴮ, and i. The Type AB group represents:",
+    options:{ A:"Incomplete Dominance", B:"Polygenic Inheritance",
+              C:"Codominance (both alleles expressed)", D:"Acquired Environmental Variation" },
+    correct:'C',
+    explanation:"ABO Type AB is codominance — both Iᴬ and Iᴮ are fully expressed on the cell surface.",
+    concept:"codominance in ABO blood groups",
+    tip:"Type AB is CODOMINANCE: both Iᴬ and Iᴮ are fully and simultaneously expressed on the red cell surface." },
+
+  /* -------- SECTION B: GAP-FILL (one per screen, passage shown) -------- */
+  { id:6, section:'B', type:'gapfill', marks:1, blooms:'Remembering', ksa:'Biological Hierarchy',
+    blank:6, correct:"cells", accept:["cells","cell"],
+    explanation:"The body is built of trillions of cells.",
+    concept:"the cellular hierarchy (cells)",
+    tip:"Recall the hierarchy: cells → nucleus → chromosomes → genes → alleles." },
+  { id:7, section:'B', type:'gapfill', marks:1, blooms:'Remembering', ksa:'Biological Hierarchy',
+    blank:7, correct:"chromosomes", accept:["chromosomes","chromosome"],
+    explanation:"Chromosomes are the structured DNA chains inside the nucleus.",
+    concept:"chromosomes as DNA structures",
+    tip:"Chromosomes are the long, structured DNA chains housed inside the nucleus." },
+  { id:8, section:'B', type:'gapfill', marks:1, blooms:'Remembering', ksa:'Biological Hierarchy',
+    blank:8, correct:"genes", accept:["genes","gene"],
+    explanation:"Genes are sections of DNA encoding one trait.",
+    concept:"genes as DNA sections encoding traits",
+    tip:"A GENE is a specific section of DNA that encodes one trait." },
+  { id:9, section:'B', type:'gapfill', marks:1, blooms:'Remembering', ksa:'Genetic Structure',
+    blank:9, correct:"alleles", accept:["alleles","allele"],
+    explanation:"Alleles are alternative forms of a gene.",
+    concept:"alleles as alternative gene forms",
+    tip:"ALLELES are the alternative forms of a single gene." },
+  { id:10, section:'B', type:'gapfill', marks:1, blooms:'Understanding', ksa:'Reproduction Dynamics',
+    blank:10, correct:"sexual", accept:["sexual","sexual reproduction"],
+    explanation:"Sexual reproduction combines two parents' genetic material, producing diverse offspring.",
+    concept:"sexual reproduction and genetic diversity",
+    tip:"SEXUAL reproduction combines two parents' genetic material, producing non-identical offspring." },
+
+  /* -------- SECTION C: DATA ANALYSIS -------- */
+  { id:11, section:'C', type:'punnettA', marks:2, blooms:'Applying', ksa:'Punnett Modelling (S)',
+    prompt:"Deduce the exact genotypes that must occupy [ Box X ] and [ Box Y ].",
+    correctX:"IᴬIᴮ", correctY:"ii",
+    explanation:"Box X: Iᴬ (col) + Iᴮ (row) = IᴬIᴮ.  Box Y: i (col) + i (row) = ii.",
+    concept:"Punnett square genotype modelling",
+    tip:"Combine the column gamete with the row gamete: Iᴬ × Iᴮ → IᴬIᴮ;  i × i → ii." },
+
+  { id:12, section:'C', type:'punnettB', marks:2, blooms:'Analysing', ksa:'Data Interpretation (S)',
+    prompt:"Identify which offspring box demonstrates codominance, and justify your selection.",
+    correctBox:'X',
+    explanation:"Box X (IᴬIᴮ): both Iᴬ and Iᴮ are fully and simultaneously expressed — neither is masked. This is codominance.",
+    concept:"identifying codominance in data",
+    tip:"Codominance = BOTH alleles fully expressed in the same phenotype (Box X = IᴬIᴮ, Type AB)." },
+
+  { id:13, section:'C', type:'punnettC', marks:2, blooms:'Applying', ksa:'Mathematical Skills (K+S)',
+    prompt:"Calculate the probability (%) of an offspring expressing Type O blood from this cross.",
+    correctPct:25,
+    explanation:"Only the ii genotype (Box Y) produces Type O. 1 out of 4 boxes = 25%.",
+    concept:"probability calculation from a Punnett square",
+    tip:"Only the ii box gives Type O; that is 1 of 4 boxes = 25%." },
+
+  /* -------- SECTION D: CRITICAL THINKING (keyword-scored, teacher-flagged) -------- */
+  { id:14, section:'D', type:'essay', marks:2, blooms:'Evaluating', ksa:'21st Century (A)',
+    prompt:"Refer to Figure 1 (Genes + Environment = Phenotype). Evaluate how seasonal changes can alter a butterfly's wing pattern WITHOUT modifying its underlying DNA sequence.",
+    keywordGroups:[
+      ["environment","environmental","season","seasonal","temperature","photoperiod","climate"],
+      ["express","expression","enzyme","pigment","epigenetic","activate","switch","trigger"],
+      ["dna","genotype","sequence","unchanged","without changing","not modify","identical","unaffected","same gene"]
+    ],
+    modelAnswer:"Environmental cues (temperature, photoperiod) act as triggers that switch gene EXPRESSION on/off during pupal development, changing which pigments are deposited — WITHOUT altering the DNA sequence itself. The genotype stays identical; only the phenotype changes.",
+    concept:"environment × gene expression (phenotypic plasticity)",
+    tip:"State clearly: seasonal cues (temperature/day-length) switch gene EXPRESSION on/off during development, WITHOUT changing the DNA sequence." },
+
+  { id:15, section:'D', type:'essay', marks:2, blooms:'Synthesising', ksa:'Cognitive Complexity (A)',
+    prompt:"Contrast polygenic inheritance (e.g., human skin pigmentation) with Mendelian complete dominance. Why does polygenic inheritance produce a CONTINUOUS phenotypic spectrum rather than discrete categories?",
+    keywordGroups:[
+      ["mendelian","dominan","mask","binary","discrete","either","one allele","complete dominance"],
+      ["polygenic","multiple gene","many gene","several gene","additive","add","cumulative","stack"],
+      ["continuous","spectrum","gradient","gradual","range","smooth","sliding","infinite"]
+    ],
+    modelAnswer:"Mendelian dominance is BINARY: one allele completely masks another → discrete categories (tall OR dwarf). Polygenic inheritance involves MANY genes (e.g., AABBCC for skin colour), each contributing ADDITIVELY. The additive stacking of many alleles, plus environmental influence, produces a CONTINUOUS spectrum rather than distinct categories.",
+    concept:"polygenic vs Mendelian inheritance",
+    tip:"Contrast: Mendelian = binary (one allele masks another); polygenic = many genes acting ADDITIVELY → a continuous spectrum." }
+];
+
+/* ==========================================================================================
+   2.  APP STATE
+   ========================================================================================== */
+const STATE = {
+  idx: 0,
+  answers: {},          // keyed by question id
+  started: false,
+  startTime: null,
+  durationMs: 20 * 60 * 1000,   // 20 minutes
+  remainingMs: 20 * 60 * 1000,
+  timerInt: null,
+  violations: 0,
+  submitted: false,
+  student: { name:'', roll:'' }
+};
+
+const $ = (id) => document.getElementById(id);
+
+/* ==========================================================================================
+   3.  COVER SCREEN
+   ========================================================================================== */
+$('pledge').addEventListener('change', e => { $('startBtn').disabled = !e.target.checked; });
+$('stName').addEventListener('input', refreshStart);
+$('stRoll').addEventListener('input', refreshStart);
+function refreshStart(){
+  const ok = $('pledge').checked && $('stName').value.trim() && $('stRoll').value.trim();
+  $('startBtn').disabled = !ok;
+}
+
+$('startBtn').addEventListener('click', startExam);
+
+function startExam(){
+  STATE.student.name = $('stName').value.trim();
+  STATE.student.roll = $('stRoll').value.trim();
+  STATE.started = true;
+  STATE.startTime = Date.now();
+  $('hdrName').textContent = STATE.student.name;
+  $('screenCover').classList.add('hidden');
+  $('screenExam').classList.remove('hidden');
+  installAntiCheat();
+  requestFullscreen();
+  // forward-only browser history guard
+  try { history.pushState({exam:1}, "", location.href); } catch(e){}
+  renderQuestion();
+  startTimer();
+}
+
+window.addEventListener('popstate', function(){
+  if(STATE.started && !STATE.submitted){
+    try { history.pushState({exam:1}, "", location.href); } catch(e){}
+    flashViolation("Attempt to go back was blocked. The exam is forward-only.");
+  }
+});
+
+/* ==========================================================================================
+   4.  QUESTION RENDERING  (one question per screen)
+   ========================================================================================== */
+function renderQuestion(){
+  const q = QUESTIONS[STATE.idx];
+  const card = $('qCard');
+  $('hdrQ').textContent = (STATE.idx + 1);
+  $('progFill').style.width = ((STATE.idx) / QUESTIONS.length * 100) + '%';
+
+  let html = '';
+  // tags
+  html += `<div style="margin-bottom:6px;">
+    <span class="qtag sec">SECTION ${q.section}</span>
+    <span class="qtag marks">${q.marks} mark${q.marks>1?'s':''}</span>
+    <span class="qtag bloom">Bloom's: ${q.blooms}</span>
+    <span class="qtag ksa">${q.ksa}</span>
+  </div>`;
+  html += `<div class="qnum">QUESTION ${q.id}</div>`;
+
+  if(q.type === 'mcq'){
+    html += `<div class="prompt">${esc(q.prompt)}</div>`;
+    const sel = STATE.answers[q.id];
+    html += Object.keys(q.options).map(L =>
+      `<label class="opt${sel===L?' selected':''}" data-opt="${L}">
+        <input type="radio" name="q${q.id}" value="${L}" ${sel===L?'checked':''}>
+        <span class="letter">${L})</span>
+        <span>${esc(q.options[L])}</span>
+      </label>`).join('');
+  }
+  else if(q.type === 'gapfill'){
+    html += renderPassage(q.blank);
+    html += `<div class="prompt" style="font-size:1rem;margin-top:10px;">Type exactly ONE word for blank <b>(${q.blank})</b>:</div>`;
+    const v = STATE.answers[q.id] || '';
+    html += `<input type="text" class="blank-input" id="gapInp" value="${esc(v)}" placeholder="one word">`;
+  }
+  else if(q.type === 'punnettA'){
+    html += `<div class="prompt">${esc(q.prompt)}</div>`;
+    html += punnettTable(true);  // show blanks for X and Y
+    html += `<div class="field-pair" style="margin-top:12px;">
+      <div><label class="field">[ Box X ] genotype</label>
+        <input type="text" id="pxInp" value="${esc(STATE.answers[q.id]?.x||'')}" placeholder="e.g., IᴬIᴮ"></div>
+      <div><label class="field">[ Box Y ] genotype</label>
+        <input type="text" id="pyInp" value="${esc(STATE.answers[q.id]?.y||'')}" placeholder="e.g., ii"></div>
+    </div>
+    <div class="helper">Hint: combine the column gamete with the row gamete.</div>`;
+  }
+  else if(q.type === 'punnettB'){
+    html += `<div class="prompt">${esc(q.prompt)}</div>`;
+    html += punnettTable(false);  // show completed square
+    html += `<label class="field">Which box shows codominance?</label>
+      <select id="pbBox">
+        ${['X','Y'].map(b=>`<option value="${b}" ${STATE.answers[q.id]?.box===b?'selected':''}>Box ${b}</option>`).join('')}
+      </select>
+      <label class="field" style="margin-top:12px;">Justification (1–2 sentences)</label>
+      <textarea id="pbJust" placeholder="Explain your reasoning…">${esc(STATE.answers[q.id]?.just||'')}</textarea>`;
+  }
+  else if(q.type === 'punnettC'){
+    html += `<div class="prompt">${esc(q.prompt)}</div>`;
+    html += punnettTable(false);
+    html += `<label class="field">Show your calculation</label>
+      <input type="text" id="pcCalc" value="${esc(STATE.answers[q.id]?.calc||'')}" placeholder="e.g., only ii gives Type O → 1/4">
+      <div class="field-pair" style="margin-top:12px;">
+        <div><label class="field">Final answer (%)</label>
+          <input type="text" id="pcPct" value="${esc(STATE.answers[q.id]?.pct!=null?STATE.answers[q.id].pct:'')}" placeholder="e.g., 25"></div>
+      </div>`;
+  }
+  else if(q.type === 'essay'){
+    html += `<div class="prompt">${esc(q.prompt)}</div>`;
+    const v = STATE.answers[q.id] || '';
+    html += `<textarea id="essayInp" placeholder="Write your structured, analytical response…">${esc(v)}</textarea>
+      <div class="helper">Marked on key scientific concepts; a teacher will confirm the final mark.</div>`;
+  }
+
+  card.innerHTML = html;
+
+  // wire inputs -> save on change
+  bindInputs(q);
+
+  // Next button label
+  const last = STATE.idx === QUESTIONS.length - 1;
+  $('nextBtn').textContent = last ? 'Submit Exam ✓' : 'Next ▸';
+  $('nextBtn').onclick = nextQuestion;
+}
+
+function bindInputs(q){
+  if(q.type === 'mcq'){
+    document.querySelectorAll('.opt').forEach(lbl => {
+      lbl.addEventListener('click', () => {
+        const L = lbl.getAttribute('data-opt');
+        STATE.answers[q.id] = L;
+        document.querySelectorAll('.opt').forEach(l => l.classList.remove('selected'));
+        lbl.classList.add('selected');
+        lbl.querySelector('input').checked = true;
+      });
+    });
+  } else if(q.type === 'gapfill'){
+    const el = $('gapInp');
+    el.addEventListener('input', () => { STATE.answers[q.id] = el.value; });
+    setTimeout(()=>el.focus(),50);
+  } else if(q.type === 'punnettA'){
+    const x=$('pxInp'), y=$('pyInp');
+    const save = () => { STATE.answers[q.id] = { x:x.value, y:y.value }; };
+    x.addEventListener('input', save); y.addEventListener('input', save);
+  } else if(q.type === 'punnettB'){
+    const b=$('pbBox'), j=$('pbJust');
+    const save = () => { STATE.answers[q.id] = { box:b.value, just:j.value }; };
+    b.addEventListener('change', save); j.addEventListener('input', save);
+  } else if(q.type === 'punnettC'){
+    const c=$('pcCalc'), p=$('pcPct');
+    const save = () => { STATE.answers[q.id] = { calc:c.value, pct:p.value }; };
+    c.addEventListener('input', save); p.addEventListener('input', save);
+  } else if(q.type === 'essay'){
+    const el = $('essayInp');
+    el.addEventListener('input', () => { STATE.answers[q.id] = el.value; });
+    setTimeout(()=>el.focus(),50);
+  }
+}
+
+function renderPassage(activeBlank){
+  // show passage; other blanks as ____ , active blank as styled marker
+  let p = PASSAGE_B;
+  for(let n=6;n<=10;n++){
+    const marker = `[${n}]`;
+    const cls = (n===activeBlank)?'blk active':'blk';
+    const shown = (n===activeBlank) ? `[ ${n} ]` : '________';
+    p = p.split(marker).join(`<span class="${cls}">${shown}</span>`);
+  }
+  return `<div class="passage">${p}</div>`;
+}
+
+function punnettTable(withBlanks){
+  const X = withBlanks
+    ? `<input type="text" class="punnett-in" id="ppx" value="${esc(STATE.answers[11]?.x||'')}" placeholder="?">`
+    : `<span class="geno">IᴬIᴮ</span><span class="gtype">Type AB</span>`;
+  const Y = withBlanks
+    ? `<input type="text" class="punnett-in" id="ppy" value="${esc(STATE.answers[11]?.y||'')}" placeholder="?">`
+    : `<span class="geno">ii</span><span class="gtype">Type O</span>`;
+  return `
+  <table class="punnett">
+    <caption>Table 1. Punnett Square — Blood Group Cross (Iᴬi × Iᴮi)</caption>
+    <tr><th class="corner">Gametes</th><th>Iᴬ</th><th>i</th></tr>
+    <tr><td class="gam">Iᴮ</td><td class="empty">${X}</td><td><span class="geno">Iᴮi</span><span class="gtype">Type B</span></td></tr>
+    <tr><td class="gam">i</td><td><span class="geno">Iᴬi</span><span class="gtype">Type A</span></td><td class="empty">${Y}</td></tr>
+  </table>`;
+}
+
+/* ==========================================================================================
+   5.  NAVIGATION (forward only)
+   ========================================================================================== */
+function nextQuestion(){
+  const q = QUESTIONS[STATE.idx];
+  // light "unanswered" nudge (does not block)
+  const ans = STATE.answers[q.id];
+  const unanswered = (ans===undefined || ans===null || ans==='' ||
+      (typeof ans==='object' && q.type==='punnettA' && !ans.x && !ans.y) ||
+      (typeof ans==='object' && q.type==='punnettB' && !ans.just && !ans.box) ||
+      (typeof ans==='object' && q.type==='punnettC' && (ans.pct===''||ans.pct==null)));
+  if(unanswered){
+    if(!confirm("You have not answered this question. Once you move on you cannot return. Continue anyway?")) return;
+  } else if(STATE.idx === QUESTIONS.length - 1){
+    if(!confirm("Submit your exam now? This will finalise and grade your answers.")) return;
+  }
+  STATE.idx++;
+  if(STATE.idx >= QUESTIONS.length){ submitExam('manual'); return; }
+  renderQuestion();
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+/* ==========================================================================================
+   6.  TIMER
+   ========================================================================================== */
+function startTimer(){
+  STATE.timerInt = setInterval(tick, 500);
+  tick();
+}
+function tick(){
+  const elapsed = Date.now() - STATE.startTime;
+  STATE.remainingMs = Math.max(0, STATE.durationMs - elapsed);
+  const s = Math.ceil(STATE.remainingMs/1000);
+  const mm = String(Math.floor(s/60)).padStart(2,'0');
+  const ss = String(s%60).padStart(2,'0');
+  const el = $('timer');
+  el.textContent = `${mm}:${ss}`;
+  el.classList.remove('warn','danger');
+  if(s <= 120) el.classList.add('danger');
+  else if(s <= 300) el.classList.add('warn');
+  if(STATE.remainingMs <= 0){ submitExam('timeout'); }
+}
+
+/* ==========================================================================================
+   7.  ANTI-CHEAT (warn + log)
+   ========================================================================================== */
+function installAntiCheat(){
+  // tab hide / window blur
+  document.addEventListener('visibilitychange', () => {
+    if(document.hidden && !STATE.submitted){ logViolation("Tab/window left (visibility hidden)"); }
+  });
+  window.addEventListener('blur', () => { if(!STATE.submitted) logViolation("Exam window lost focus"); });
+  window.addEventListener('blur', ()=>{}, {once:false});
+  // fullscreen exit
+  document.addEventListener('fullscreenchange', () => {
+    if(!document.fullscreenElement && STATE.started && !STATE.submitted){
+      logViolation("Exited full-screen mode");
+    }
+  });
+  // block context menu, copy/cut/paste, selection, devtools shortcuts
+  document.addEventListener('contextmenu', e => { e.preventDefault(); logViolation("Right-click blocked"); });
+  document.addEventListener('copy', e => { e.preventDefault(); logViolation("Copy blocked"); });
+  document.addEventListener('cut', e => { e.preventDefault(); logViolation("Cut blocked"); });
+  document.addEventListener('paste', e => { if(STATE.started) { e.preventDefault(); logViolation("Paste blocked"); } });
+  document.addEventListener('keydown', e => {
+    const k = e.key;
+    if((e.ctrlKey||e.metaKey) && ['c','v','x','u','p','s'].includes(k.toLowerCase())){ e.preventDefault(); logViolation("Blocked shortcut: Ctrl+"+k.toUpperCase()); }
+    if(k==='F12'){ e.preventDefault(); logViolation("Blocked F12"); }
+    if((e.ctrlKey&&e.shiftKey) && ['i','j','c'].includes(k.toLowerCase())){ e.preventDefault(); logViolation("Blocked devtools shortcut"); }
+  }, true);
+  // beforeunload guard
+  window.addEventListener('beforeunload', e => {
+    if(STATE.started && !STATE.submitted){ e.preventDefault(); e.returnValue = "Leaving will submit/abort your exam."; return e.returnValue; }
+  });
+}
+function requestFullscreen(){
+  try{ const el = document.documentElement;
+    if(el.requestFullscreen) el.requestFullscreen().catch(()=>{});
+    else if(el.webkitRequestFullscreen) el.webkitRequestFullscreen();
+  }catch(e){}
+}
+function logViolation(reason){
+  STATE.violations++;
+  const pill = $('violPill');
+  pill.textContent = "⚠ Violations: " + STATE.violations;
+  pill.classList.remove('hidden');
+  flashViolation("⚠ Integrity alert ("+reason+"). This has been logged. Violation #" + STATE.violations);
+}
+let vioTimer = null;
+function flashViolation(msg){
+  const b = $('vioBanner');
+  b.textContent = msg;
+  b.classList.add('show');
+  clearTimeout(vioTimer);
+  vioTimer = setTimeout(()=> b.classList.remove('show'), 2800);
+}
+
+/* ==========================================================================================
+   8.  GRADING ENGINE
+   ========================================================================================== */
+function normGeno(s){
+  return String(s||'').replace(/ᴬ/g,'A').replace(/ᴮ/g,'B').replace(/\s+/g,'').toLowerCase();
+}
+function normText(s){ return String(s||'').trim().toLowerCase(); }
+
+function gradeAll(){
+  const results = [];
+  for(const q of QUESTIONS){
+    results.push(gradeOne(q));
+  }
+  return results;
+}
+
+function gradeOne(q){
+  const r = { id:q.id, section:q.section, type:q.type, marks:q.marks, blooms:q.blooms, ksa:q.ksa,
+              concept:q.concept, tip:q.tip, explanation:q.explanation };
+  let awarded = 0, studentDisplay = '', correctDisplay = '', status='', flagTeacher=false;
+
+  if(q.type === 'mcq'){
+    const a = STATE.answers[q.id];
+    studentDisplay = a ? `${a}) ${q.options[a]}` : 'No answer';
+    correctDisplay = `${q.correct}) ${q.options[q.correct]}`;
+    awarded = (a === q.correct) ? q.marks : 0;
+  }
+  else if(q.type === 'gapfill'){
+    const a = normText(STATE.answers[q.id]);
+    studentDisplay = STATE.answers[q.id] ? STATE.answers[q.id] : 'No answer';
+    correctDisplay = q.correct;
+    const ok = [q.correct, ...(q.accept||[])].some(w => normText(w)===a);
+    awarded = ok ? q.marks : 0;
+  }
+  else if(q.type === 'punnettA'){
+    const a = STATE.answers[q.id] || {};
+    const xOk = normGeno(a.x) === normGeno(q.correctX);
+    const yOk = normGeno(a.y) === normGeno(q.correctY);
+    awarded = (xOk?1:0) + (yOk?1:0);
+    studentDisplay = `Box X: ${a.x||'—'}  ·  Box Y: ${a.y||'—'}`;
+    correctDisplay = `Box X = IᴬIᴮ  ·  Box Y = ii`;
+  }
+  else if(q.type === 'punnettB'){
+    const a = STATE.answers[q.id] || {};
+    const boxOk = (a.box||'').toUpperCase() === q.correctBox;
+    const just = normText(a.just);
+    const justOk = just && /(both|express|codominan|iaib|simultaneous|neither|ab)/.test(just);
+    awarded = (boxOk?1:0) + (justOk?1:0);
+    studentDisplay = `Box: ${a.box||'—'}  ·  ${a.just||'(no justification)'}`;
+    correctDisplay = `Box X (IᴬIᴮ) — both alleles fully expressed (codominance)`;
+    flagTeacher = !!just; // justification wording reviewed by teacher
+  }
+  else if(q.type === 'punnettC'){
+    const a = STATE.answers[q.id] || {};
+    const pct = parseFloat(String(a.pct).replace('%','').trim());
+    const pctOk = !isNaN(pct) && Math.abs(pct - q.correctPct) < 0.01;
+    const calc = normText(a.calc);
+    const calcOk = calc && /(1\/4|1 out of 4|one of four|1 of 4|ii|25|four box)/.test(calc);
+    awarded = (pctOk?1:0) + (calcOk?1:0);
+    studentDisplay = `Calc: ${a.calc||'—'}  ·  Final: ${a.pct!=null&&a.pct!==''?a.pct:'—'}%`;
+    correctDisplay = `25% — only ii (Box Y) yields Type O`;
+  }
+  else if(q.type === 'essay'){
+    const txt = String(STATE.answers[q.id]||'');
+    studentDisplay = txt;
+    const low = txt.toLowerCase();
+    const groupsHit = q.keywordGroups.filter(g => g.some(kw => low.includes(kw))).length;
+    awarded = groupsHit>=3 ? 2 : (groupsHit>=1 ? 1 : 0);
+    correctDisplay = q.modelAnswer;
+    flagTeacher = true;             // ALWAYS confirm essay marks
+    r.groupsHit = groupsHit;
+  }
+
+  status = awarded===q.marks ? 'correct' : (awarded===0 ? 'incorrect' : 'partial');
+  r.awarded = awarded; r.studentDisplay = studentDisplay; r.correctDisplay = correctDisplay;
+  r.status = status; r.flagTeacher = flagTeacher;
+
+  // feedback
+  if(status==='correct'){
+    r.strength = `Strong grasp of ${q.concept}.`;
+    r.weakness = '—';
+    r.improvement = (q.type==='essay')
+      ? 'Well supported — to extend, add the precise mechanism and a named example.'
+      : 'Secure here — keep applying this concept in analytical contexts.';
+  } else if(status==='partial'){
+    r.strength = 'Shows partial understanding of the concept.';
+    r.weakness = `Reasoning on ${q.concept} is incomplete.`;
+    r.improvement = q.tip;
+  } else {
+    r.strength = '—';
+    r.weakness = `Gap in ${q.concept}.`;
+    r.improvement = q.tip;
+  }
+  return r;
+}
+
+/* ==========================================================================================
+   9.  SUBMIT + RESULTS SCREEN
+   ========================================================================================== */
+function submitExam(reason){
+  if(STATE.submitted) return;
+  STATE.submitted = true;
+  clearInterval(STATE.timerInt);
+  if(reason==='timeout') flashViolation("⏰ Time is up. Your exam has been submitted automatically.");
+  // unlock selection/UI
+  document.body.classList.remove('no-select');
+  $('screenExam').classList.add('hidden');
+  $('screenResults').classList.remove('hidden');
+  renderResults(reason);
+}
+
+function renderResults(reason){
+  const results = gradeAll();
+  const total = results.reduce((s,r)=>s+r.awarded,0);
+  const max = results.reduce((s,r)=>s+r.marks,0);
+  const pct = Math.round(total/max*100);
+  const usedMs = Date.now() - STATE.startTime;
+  const usedMin = Math.floor(usedMs/60000), usedSec = Math.floor((usedMs%60000)/1000);
+
+  // aggregates by section
+  const secAgg = {};
+  results.forEach(r=>{
+    if(!secAgg[r.section]) secAgg[r.section]={got:0,max:0};
+    secAgg[r.section].got+=r.awarded; secAgg[r.section].max+=r.marks;
+  });
+  // aggregates by bloom
+  const bloomAgg = {};
+  results.forEach(r=>{
+    if(!bloomAgg[r.blooms]) bloomAgg[r.blooms]={got:0,max:0,count:0};
+    bloomAgg[r.blooms].got+=r.awarded; bloomAgg[r.blooms].max+=r.marks; bloomAgg[r.blooms].count++;
+  });
+
+  STATE.results = { results, total, max, pct, usedMin, usedSec, secAgg, bloomAgg, reason };
+
+  // narrative
+  let narrative = '';
+  const weak = results.filter(r=>r.status!=='correct').map(r=>r.concept);
+  if(pct>=85) narrative = `Excellent command of genetic inheritance. ${weak.length? 'Minor reinforcement needed on '+weak.slice(0,2).join(' and ')+'.':'Maintain this standard across all cognitive levels.'}`;
+  else if(pct>=65) narrative = `Solid foundation. ${weak.length?'Focus next on '+weak.slice(0,3).join(', ')+'.':''} Continue to develop higher-order evaluation skills.`;
+  else if(pct>=40) narrative = `Developing understanding. Priority topics to revise: ${weak.slice(0,4).join(', ')||'core concepts'}. Revisit Mendel's laws and Punnett modelling before re-assessment.`;
+  else narrative = `Significant gaps across the unit. Recommend a guided re-teach of: ${weak.slice(0,5).join(', ')||'foundational concepts'}. Start with alleles, segregation, and basic monohybrid crosses.`;
+
+  let html = '';
+  html += `<div class="score-ring">
+    <div class="score-lbl">YOUR SCORE</div>
+    <div class="score-big">${total}<span style="color:#8a7340;font-size:1.6rem;"> / ${max}</span> &nbsp;<span class="pct">${pct}%</span></div>
+  </div>`;
+
+  html += `<div class="res-grid">
+    <div class="res-tile"><div class="v">${usedMin}m ${String(usedSec).padStart(2,'0')}s</div><div class="l">TIME USED</div></div>
+    <div class="res-tile"><div class="v" style="color:${STATE.violations?'#8a2b2b':'#1f6b2e'}">${STATE.violations}</div><div class="l">INTEGRITY FLAGS</div></div>
+    <div class="res-tile"><div class="v">${results.filter(r=>r.status==='correct').length}/${max?QUESTIONS.length:0}</div><div class="l">FULLY CORRECT</div></div>
+    <div class="res-tile"><div class="v">${pct>=40?'PASS':'REFER'}</div><div class="l">OUTCOME (≥40%)</div></div>
+  </div>`;
+
+  html += `<div class="instr"><h3>📝 Examiner's Narrative</h3><p style="margin-top:4px;">${esc(narrative)}</p></div>`;
+
+  // section table
+  html += `<h3 style="color:#1a2b4a;margin:14px 0 4px;">Section Performance</h3>`;
+  html += `<table class="data">
+    <tr><th>Section</th><th>Topic</th><th>Marks</th><th>%</th></tr>
+    <tr><td>A</td><td>Multiple Choice</td><td>${secAgg.A?.got||0}/${secAgg.A?.max||0}</td><td>${pctOf(secAgg.A)}</td></tr>
+    <tr><td>B</td><td>Contextual Gap-Fill</td><td>${secAgg.B?.got||0}/${secAgg.B?.max||0}</td><td>${pctOf(secAgg.B)}</td></tr>
+    <tr><td>C</td><td>Data Analysis / Punnett</td><td>${secAgg.C?.got||0}/${secAgg.C?.max||0}</td><td>${pctOf(secAgg.C)}</td></tr>
+    <tr><td>D</td><td>Critical Thinking</td><td>${secAgg.D?.got||0}/${secAgg.D?.max||0}</td><td>${pctOf(secAgg.D)}</td></tr>
+  </table>`;
+
+  // bloom chart (on-screen visual)
+  html += `<h3 style="color:#1a2b4a;margin:14px 0 4px;">Bloom's Taxonomy Coverage</h3>`;
+  html += bloomChartHTML(bloomAgg);
+
+  // per-question review
+  html += `<h3 style="color:#1a2b4a;margin:18px 0 4px;">Question-wise Review</h3>`;
+  results.forEach(r=>{
+    const q = QUESTIONS.find(x=>x.id===r.id);
+    const stCls = r.status==='correct'?'ok':(r.status==='partial'?'partial':'no');
+    const stTxt = r.status==='correct'?'✓ Correct':(r.status==='partial'?'◐ Partial':'✗ Incorrect');
+    let body = `<div class="rev-body">
+      <div class="rp"><b>Your answer:</b> ${esc(r.studentDisplay.length>240?r.studentDisplay.slice(0,240)+'…':r.studentDisplay)}</div>
+      <div class="rp"><b>Model answer:</b> ${esc(r.correctDisplay.length>300?r.correctDisplay.slice(0,300)+'…':r.correctDisplay)}</div>
+      <table class="data rev-table" style="margin-top:8px;">
+        <tr><th>Strength</th><td>${esc(r.strength)}</td></tr>
+        <tr><th>Weakness</th><td>${esc(r.weakness)}</td></tr>
+        <tr><th>Area for improvement</th><td>${esc(r.improvement)}</td></tr>
+        ${r.flagTeacher?'<tr><th>Teacher note</th><td>Subjective response — mark confirmed by teacher.</td></tr>':''}
+      </table>
+    </div>`;
+    html += `<details><summary>Q${r.id} · Section ${r.section} · ${r.awarded}/${r.marks} · <span class="${stCls}">${stTxt}</span>${r.flagTeacher?' ⚑':''}</summary>${body}</details>`;
+  });
+
+  html += `<div class="btn-row" style="justify-content:space-between; flex-wrap:wrap;">
+    <span class="helper" style="text-align:left;max-width:60%;">${STATE.violations? STATE.violations+' integrity violation(s) recorded — see report.':''}</span>
+    <button class="btn gold" id="dlBtn">⬇ Download Grading Report (.docx)</button>
+  </div>`;
+
+  $('resultsCard').innerHTML = html;
+  $('dlBtn').addEventListener('click', ()=> generateDocx(STATE.results, narrative));
+}
+
+function pctOf(sec){ if(!sec) return '—'; return Math.round(sec.got/sec.max*100)+'%'; }
+
+function bloomChartHTML(agg){
+  const order = ['Remembering','Understanding','Applying','Analysing','Evaluating','Synthesising'];
+  let rows = '';
+  order.forEach(b=>{
+    const d = agg[b]; if(!d) return;
+    const p = Math.round(d.got/d.max*100);
+    rows += `<tr>
+      <td style="width:140px;font-weight:bold;color:#1a2b4a;">${b}</td>
+      <td style="padding:6px 9px;">
+        <div style="height:18px;background:#ece6d2;border-radius:3px;overflow:hidden;">
+          <div style="height:100%;width:${p}%;background:linear-gradient(90deg,#b8860b,#1a2b4a);"></div>
+        </div>
+      </td>
+      <td style="width:80px;text-align:right;font-weight:bold;">${d.got}/${d.max}</td>
+    </tr>`;
+  });
+  return `<table class="data" style="border:none;">${rows}</table>`;
+}
+
+function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+/* ==========================================================================================
+   10.  .DOCX GENERATOR  (valid OOXML, zipped client-side — STORE method + CRC32)
+   ========================================================================================== */
+function crc32(bytes){
+  let t = crc32.tbl;
+  if(!t){ t = []; for(let n=0;n<256;n++){ let c=n; for(let k=0;k<8;k++) c = (c&1)?(0xEDB88320^(c>>>1)):(c>>>1); t[n]=c>>>0; } crc32.tbl=t; }
+  let crc = 0xFFFFFFFF;
+  for(let i=0;i<bytes.length;i++) crc = t[(crc^bytes[i])&0xFF]^(crc>>>8);
+  return (crc^0xFFFFFFFF)>>>0;
+}
+crc32.tbl = null;
+
+function buildZip(files){
+  const enc = new TextEncoder();
+  const localParts=[], centralParts=[];
+  let offset=0, count=0;
+  for(const name in files){
+    const nameBytes = enc.encode(name);
+    const dataBytes = enc.encode(files[name]);
+    const crc = crc32(dataBytes);
+    const size = dataBytes.length;
+    // local header
+    const lh = new Uint8Array(30+nameBytes.length);
+    const lv = new DataView(lh.buffer);
+    lv.setUint32(0,0x04034b50,true); lv.setUint16(4,20,true); lv.setUint16(6,0,true);
+    lv.setUint16(8,0,true); lv.setUint16(10,0,true); lv.setUint16(12,0x21,true);
+    lv.setUint32(14,crc,true); lv.setUint32(18,size,true); lv.setUint32(22,size,true);
+    lv.setUint16(26,nameBytes.length,true); lv.setUint16(28,0,true);
+    lh.set(nameBytes,30);
+    localParts.push(lh, dataBytes);
+    // central dir entry
+    const ch = new Uint8Array(46+nameBytes.length);
+    const cv = new DataView(ch.buffer);
+    cv.setUint32(0,0x02014b50,true); cv.setUint16(4,20,true); cv.setUint16(6,20,true);
+    cv.setUint16(8,0,true); cv.setUint16(10,0,true); cv.setUint16(12,0,true); cv.setUint16(14,0x21,true);
+    cv.setUint32(16,crc,true); cv.setUint32(20,size,true); cv.setUint32(24,size,true);
+    cv.setUint16(28,nameBytes.length,true); cv.setUint16(30,0,true); cv.setUint16(32,0,true);
+    cv.setUint16(34,0,true); cv.setUint16(36,0,true); cv.setUint32(38,0,true); cv.setUint32(42,offset,true);
+    ch.set(nameBytes,46);
+    centralParts.push(ch);
+    offset += lh.length + dataBytes.length;
+    count++;
+  }
+  const localLen = localParts.reduce((a,p)=>a+p.length,0);
+  const centralLen = centralParts.reduce((a,p)=>a+p.length,0);
+  const eocd = new Uint8Array(22);
+  const ev = new DataView(eocd.buffer);
+  ev.setUint32(0,0x06054b50,true); ev.setUint16(4,0,true); ev.setUint16(6,0,true);
+  ev.setUint16(8,count,true); ev.setUint16(10,count,true);
+  ev.setUint32(12,centralLen,true); ev.setUint32(16,localLen,true); ev.setUint16(20,0,true);
+  const total = localLen+centralLen+22;
+  const out = new Uint8Array(total);
+  let pos=0;
+  for(const p of localParts){ out.set(p,pos); pos+=p.length; }
+  for(const p of centralParts){ out.set(p,pos); pos+=p.length; }
+  out.set(eocd,pos);
+  return out;
+}
+
+/* ---- OOXML builders ---- */
+const FONT = 'Times New Roman';
+function xEsc(s){ return esc(s); }
+function run(text, o){
+  o = o||{};
+  const rpr = [];
+  rpr.push(`<w:rFonts w:ascii="${FONT}" w:hAnsi="${FONT}" w:cs="${FONT}"/>`);
+  if(o.bold) rpr.push('<w:b/>');
+  if(o.italic) rpr.push('<w:i/>');
+  if(o.underline) rpr.push('<w:u w:val="single"/>');
+  if(o.size) rpr.push(`<w:sz w:val="${o.size*2}"/>`);
+  if(o.color) rpr.push(`<w:color w:val="${o.color}"/>`);
+  return `<w:r><w:rPr>${rpr.join('')}</w:rPr><w:t xml:space="preserve">${xEsc(text)}</w:t></w:r>`;
+}
+function para(children, o){
+  o=o||{};
+  const ppr=[];
+  ppr.push(`<w:spacing w:after="${o.after!=null?o.after:'100'}"/>`);
+  if(o.align) ppr.push(`<w:jc w:val="${o.align}"/>`);
+  if(o.shading) ppr.push(`<w:shd w:val="clear" w:color="auto" w:fill="${o.shading}"/>`);
+  const kids = (typeof children==='string') ? children : children.join('');
+  return `<w:p><w:pPr>${ppr.join('')}</w:pPr>${kids}</w:p>`;
+}
+function heading(text, size, color, align){
+  return para(run(text,{bold:true,size:size||14,color:color||'1A2B4A'}), {align:align, after:'120'});
+}
+function rule(){ return para(`<w:pBdr><w:bottom w:val="single" w:sz="6" w:space="1" w:color="B8860B"/></w:pBdr>`, {after:'80'}); }
+function cell(children, o){
+  o=o||{};
+  const tcpr=[];
+  tcpr.push(`<w:tcW w:w="${o.w||1200}" w:type="dxa"/>`);
+  if(o.shading) tcpr.push(`<w:shd w:val="clear" w:color="auto" w:fill="${o.shading}"/>`);
+  if(o.vAlign) tcpr.push(`<w:vAlign w:val="${o.vAlign}"/>`);
+  let body = (typeof children==='string') ? children : children.join('');
+  // OOXML schema: a <w:tc> must contain only block-level children (<w:p>, <w:tbl>, <w:sdt>)
+  // after <w:tcPr>. Normalize: pull out any stray run-level fragments (<w:r>/<w:br>/text)
+  // that sit outside a <w:p>, and wrap them in one paragraph.
+  const hasBlock = body.indexOf('<w:p')!==-1 || body.indexOf('<w:tbl')!==-1;
+  if(!hasBlock){
+    body = '<w:p>' + body + '</w:p>';
+  } else if(body.indexOf('<w:r')!==-1 || body.indexOf('<w:br')!==-1){
+    // Mixed: there are runs floating outside paragraphs. Wrap leading/pre-paragraph runs.
+    // Split on paragraph boundaries and gather the non-paragraph pieces.
+    const parts = body.split(/(<w:p[\s>][\s\S]*?<\/w:p>|<w:tbl[\s>][\s\S]*?<\/w:tbl>)/);
+    let out = '', loose = '';
+    for(const seg of parts){
+      if(!seg) continue;
+      if(/^<w:p[\s>]/.test(seg) || /^<w:tbl[\s>]/.test(seg)){
+        if(loose){ out += '<w:p>' + loose + '</w:p>'; loose = ''; }
+        out += seg;
+      } else { loose += seg; }
+    }
+    if(loose) out += '<w:p>' + loose + '</w:p>';
+    body = out;
+  }
+  return `<w:tc><w:tcPr>${tcpr.join('')}</w:tcPr>${body}</w:tc>`;
+}
+const BORDERS = '<w:top w:val="single" w:sz="4" w:space="0" w:color="1A2B4A"/>'+
+                '<w:left w:val="single" w:sz="4" w:space="0" w:color="1A2B4A"/>'+
+                '<w:bottom w:val="single" w:sz="4" w:space="0" w:color="1A2B4A"/>'+
+                '<w:right w:val="single" w:sz="4" w:space="0" w:color="1A2B4A"/>'+
+                '<w:insideH w:val="single" w:sz="4" w:space="0" w:color="C9BD8A"/>'+
+                '<w:insideV w:val="single" w:sz="4" w:space="0" w:color="C9BD8A"/>';
+function table(grid, rowsXml, o){
+  o=o||{};
+  const tblPr = `<w:tblPr>
+    <w:tblW w:w="${o.width||9000}" w:type="dxa"/>
+    <w:tblBorders>${BORDERS}</w:tblBorders>
+    <w:tblLayout w:type="fixed"/>
+    <w:tblLook w:val="04A0"/></w:tblPr>`;
+  const gridXml = '<w:tblGrid>'+grid.map(w=>`<w:gridCol w:w="${w}"/>`).join('')+'</w:tblGrid>';
+  return `<w:tbl>${tblPr}${gridXml}${rowsXml}</w:tbl>`+para('');
+}
+
+function generateDocx(res, narrative){
+  const { results, total, max, pct, usedMin, usedSec, secAgg, bloomAgg } = res;
+  const when = new Date();
+  const dateStr = when.toLocaleDateString();
+
+  let body = '';
+  // ===== Title banner =====
+  body += para(run('◆ PRINCIPLES OF GENETIC INHERITANCE ◆',{bold:true,size:16,color:'F4E4BC'}),
+               {align:'center', shading:'1A2B4A', after:'20'});
+  body += para(run('DETAILED GRADING REPORT — Question-wise Strengths, Weaknesses & Areas for Improvement',{bold:true,italic:true,size:11,color:'F4E4BC'}),
+               {align:'center', shading:'1A2B4A', after:'40'});
+  body += para(run('Springer Nature Academic Assessment Series · Module 2 (Lessons 5–8) · Grade 9 Science',{size:9,color:'C9D3E2'}),
+               {align:'center', shading:'1A2B4A', after:'160'});
+  body += rule();
+
+  // ===== Student info table =====
+  const infoRows =
+    row([cell(run('Student',{bold:true,size:10}),{w:1800,shading:'F3EEDF'}),
+         cell(run(STATE.student.name||'—',{size:10}),{w:3000}),
+         cell(run('Roll / Class',{bold:true,size:10}),{w:1800,shading:'F3EEDF'}),
+         cell(run(STATE.student.roll||'—',{size:10}),{w:2400})]) +
+    row([cell(run('Date',{bold:true,size:10}),{w:1800,shading:'F3EEDF'}),
+         cell(run(dateStr,{size:10}),{w:3000}),
+         cell(run('Time Used',{bold:true,size:10}),{w:1800,shading:'F3EEDF'}),
+         cell(run(`${usedMin}m ${String(usedSec).padStart(2,'0')}s / 20:00`,{size:10}),{w:2400})]) +
+    row([cell(run('Score',{bold:true,size:11,color:'1A2B4A'}),{w:1800,shading:'F3EEDF'}),
+         cell(run(`${total} / ${max}  (${pct}%)`,{bold:true,size:12,color:'1A2B4A'}),{w:3000}),
+         cell(run('Integrity Flags',{bold:true,size:11,color:STATE.violations?'8A2B2B':'1A2B4A'}),{w:1800,shading:'F3EEDF'}),
+         cell(run(String(STATE.violations),{bold:true,size:12,color:STATE.violations?'8A2B2B':'1F6B2E'}),{w:2400})]);
+  body += heading('CANDIDATE & RESULT SUMMARY', 12, '1A2B4A', 'left');
+  body += table([1800,3000,1800,2400], infoRows);
+
+  // ===== Narrative =====
+  body += heading("EXAMINER'S NARRATIVE", 12, '1A2B4A', 'left');
+  body += para(run(narrative, {size:11, italic:true}), {after:'160'});
+
+  // ===== Section scorecard =====
+  body += heading('SECTION SCORECARD', 12, '1A2B4A', 'left');
+  const secTopic = {A:'Multiple Choice (Bloom: Remember→Understand)',B:'Contextual Gap-Fill',C:'Data Analysis & Punnett Square',D:'Critical Thinking & Evaluation'};
+  let secRows = row([cell(run('Section',{bold:true,size:10,color:'F4E4BC'},{size:10}),{w:900,shading:'1A2B4A'}),
+                     cell(run('Topic',{bold:true,size:10,color:'F4E4BC'},{size:10}),{w:4200,shading:'1A2B4A'}),
+                     cell(run('Marks',{bold:true,size:10,color:'F4E4BC'},{size:10}),{w:2000,shading:'1A2B4A'}),
+                     cell(run('%',{bold:true,size:10,color:'F4E4BC'},{size:10}),{w:1900,shading:'1A2B4A'})]);
+  function rowNeedFix(){}
+  ['A','B','C','D'].forEach(s=>{
+    const d = secAgg[s]; const p = d?Math.round(d.got/d.max*100):0;
+    secRows += row([
+      cell(run(s,{bold:true,size:10}),{w:900,shading:'F3EEDF'}),
+      cell(run(secTopic[s],{size:10}),{w:4200}),
+      cell(run(`${d?d.got:0} / ${d?d.max:0}`,{size:10}),{w:2000}),
+      cell(run(p+'%',{bold:true,size:10,color: p>=60?'1F6B2E':(p>=40?'A06A00':'8A2B2B')}),{w:1900})
+    ]);
+  });
+  secRows += row([
+    cell(run('TOTAL',{bold:true,size:10,color:'F4E4BC'}),{w:900,shading:'1A2B4A'}),
+    cell(run('All Sections',{bold:true,size:10,color:'F4E4BC'}),{w:4200,shading:'1A2B4A'}),
+    cell(run(`${total} / ${max}`,{bold:true,size:10,color:'F4E4BC'}),{w:2000,shading:'1A2B4A'}),
+    cell(run(pct+'%',{bold:true,size:10,color:'F4E4BC'}),{w:1900,shading:'1A2B4A'})
+  ]);
+  body += table([900,4200,2000,1900], secRows);
+
+  // ===== Bloom's chart (bar via shaded cells) =====
+  body += heading("BLOOM'S TAXONOMY PERFORMANCE", 12, '1A2B4A', 'left');
+  body += para(run('Each bar shows marks earned vs available at that cognitive level.',{italic:true,size:9,color:'6A6A6A'}),{after:'80'});
+  const order = ['Remembering','Understanding','Applying','Analysing','Evaluating','Synthesising'];
+  let bloomRows = '';
+  order.forEach(b=>{
+    const d = bloomAgg[b]; if(!d) return;
+    const p = Math.round(d.got/d.max*100);
+    const fillW = Math.round(p/100*5400);
+    bloomRows += row([
+      cell(run(b,{bold:true,size:10}),{w:1600,shading:'F3EEDF'}),
+      cell(
+        table([fillW||200, Math.max(200,5400-fillW)],
+          row([cell(para(''),{w:fillW||200,shading:'1A2B4A'}), cell(para(''),{w:Math.max(200,5400-fillW),shading:'ECE6D2'})]), {width:5600})
+        , {w:5600}),
+      cell(run(`${d.got}/${d.max}  (${p}%)`,{bold:true,size:10}),{w:1800})
+    ]);
+  });
+  body += table([1600,5600,1800], bloomRows);
+
+  // ===== Question-wise detail table =====
+  body += heading('QUESTION-WISE GRADING DETAIL', 12, '1A2B4A', 'left');
+  body += para(run('Per-question evaluation with strengths, weaknesses and targeted areas for improvement.',{italic:true,size:9,color:'6A6A6A'}),{after:'80'});
+  let qRows = row([
+    cell(run('Q',{bold:true,size:9,color:'F4E4BC'},{size:9}),{w:400,shading:'1A2B4A'}),
+    cell(run('Sec',{bold:true,size:9,color:'F4E4BC'},{size:9}),{w:500,shading:'1A2B4A'}),
+    cell(run('Marks',{bold:true,size:9,color:'F4E4BC'},{size:9}),{w:700,shading:'1A2B4A'}),
+    cell(run('Your Answer',{bold:true,size:9,color:'F4E4BC'},{size:9}),{w:2500,shading:'1A2B4A'}),
+    cell(run('Correct Answer',{bold:true,size:9,color:'F4E4BC'},{size:9}),{w:2500,shading:'1A2B4A'}),
+    cell(run('Strength',{bold:true,size:9,color:'F4E4BC'},{size:9}),{w:1500,shading:'1A2B4A'}),
+    cell(run('Weakness',{bold:true,size:9,color:'F4E4BC'},{size:9}),{w:1500,shading:'1A2B4A'}),
+    cell(run('Area for Improvement',{bold:true,size:9,color:'F4E4BC'},{size:9}),{w:2200,shading:'1A2B4A'})
+  ]);
+  results.forEach(r=>{
+    const sc = r.status==='correct'?'1F6B2E':(r.status==='partial'?'A06A00':'8A2B2B');
+    const markTxt = `${r.awarded}/${r.marks}`;
+    const your = clip(r.studentDisplay,180), corr = clip(r.correctDisplay,180);
+    qRows += row([
+      cell(run('Q'+r.id,{bold:true,size:9}),{w:400,shading:'F3EEDF'}),
+      cell(run(r.section,{size:9}),{w:500}),
+      cell(run(markTxt,{bold:true,size:9,color:sc}),{w:700}),
+      cell(run(your,{size:9}),{w:2500}),
+      cell(run(corr,{size:9,italic:true}),{w:2500}),
+      cell(run(r.strength,{size:9}),{w:1500}),
+      cell(run(r.weakness,{size:9}),{w:1500}),
+      cell(run(r.improvement,{size:9}),{w:2200})
+    ]);
+  });
+  body += table([400,500,700,2500,2500,1500,1500,2200], qRows);
+  function clip(s,n){ s=String(s==null?'':s); return s.length>n? s.slice(0,n)+'…':s; }
+
+  // ===== Punnett square (completed) =====
+  body += heading('SECTION C — COMPLETED PUNNETT SQUARE (Iᴬi × Iᴮi)', 12, '1A2B4A', 'left');
+  function pCell(label, gt, fill){
+    // Build ONE paragraph containing the label run + (optional) genotype run, so the
+    // cell holds exactly one block-level <w:p> (required by the OOXML schema).
+    const kids = [run(label,{bold:true,size:11})];
+    if(gt) kids.push('<w:br/>', run(gt,{italic:true,size:9,color:'5A4A16'}));
+    return cell(para(kids.join(''), {align:'center'}), {w:2200,shading:fill,vAlign:'center'});
+  }
+  const punRows =
+    row([cell(run('Gametes',{bold:true,size:10,color:'1A2B4A'}),{w:2200,shading:'B8860B'}),
+         cell(run('Iᴬ',{bold:true,size:11,color:'F4E4BC'},{size:11}),{w:2200,shading:'1A2B4A'}),
+         cell(run('i',{bold:true,size:11,color:'F4E4BC'},{size:11}),{w:2200,shading:'1A2B4A'})]) +
+    row([cell(run('Iᴮ',{bold:true,size:11,color:'1A2B4A'}),{w:2200,shading:'E9E2CC'}),
+         pCell('IᴬIᴮ','Type AB (codominant)','EEF3FB'),
+         pCell('Iᴮi','Type B','FFFFFF')]) +
+    row([cell(run('i',{bold:true,size:11,color:'1A2B4A'}),{w:2200,shading:'E9E2CC'}),
+         pCell('Iᴬi','Type A','FFFFFF'),
+         pCell('ii','Type O','EEF3FB')]);
+  body += table([2200,2200,2200], punRows, {width:6600});
+  body += para(run('Probability of Type O (ii) = 1/4 = 25%.',{italic:true,size:10,color:'5A4A16'}),{after:'160'});
+
+  // ===== Essay responses (full) =====
+  body += heading('SECTION D — WRITTEN RESPONSES (Subjective · Teacher-Confirmed)', 12, '1A2B4A', 'left');
+  results.filter(r=>r.type==='essay').forEach(r=>{
+    const q = QUESTIONS.find(x=>x.id===r.id);
+    body += para(run(`Q${r.id}.  [${r.awarded}/${r.marks} marks · ${r.blooms} · keyword groups hit: ${r.groupsHit||0}/3 — TEACHER CONFIRMATION REQUIRED]`,{bold:true,size:10,color:'1A2B4A'}),{after:'40'});
+    body += para(run('Prompt: ',{bold:true,size:10})+run(q.prompt,{size:10}),{after:'40'});
+    body += para(run('Student response:',{bold:true,italic:true,size:10}),{after:'20'});
+    body += para(run(r.studentDisplay||'(no response)',{size:10,italic:true}),{after:'60', shading:'F7F3E8'});
+    body += para(run('Model response: ',{bold:true,size:10})+run(r.correctDisplay,{size:10}),{after:'160'});
+  });
+
+  // ===== Teacher sign-off =====
+  body += rule();
+  body += heading('TEACHER SIGN-OFF', 12, '1A2B4A', 'left');
+  const signRows =
+    row([cell(run('Teacher reviewed essay marks (Q14/Q15)',{size:10}),{w:5000}),
+         cell(run('☐ Confirmed',{size:10}),{w:4000})]) +
+    row([cell(run('Signature',{bold:true,size:10}),{w:5000,shading:'F3EEDF'}),
+         cell(run('________________________________',{size:10}),{w:4000})]) +
+    row([cell(run('Final confirmed score',{bold:true,size:10}),{w:5000,shading:'F3EEDF'}),
+         cell(run('__________ / 20',{bold:true,size:11,color:'1A2B4A'}),{w:4000})]);
+  body += table([5000,4000], signRows);
+  body += para(run('Generated automatically by the Secure Academic Exam UI. Essay marks (Q14–Q15) are keyword-estimated and require teacher confirmation. Integrity violation count is logged client-side.',{italic:true,size:8,color:'8A7340'}),{after:'0'});
+
+  // ===== assemble document.xml =====
+  const documentXml =
+    '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+    '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">' +
+    '<w:body>' + body +
+    '<w:sectPr><w:pgSz w:w="12240" w:h="15840"/><w:pgMar w:top="1080" w:right="1080" w:bottom="1080" w:left="1080" w:header="720" w:footer="720" w:gutter="0"/></w:sectPr>' +
+    '</w:body></w:document>';
+
+  const stylesXml =
+    '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+    '<w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">' +
+    '<w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="'+FONT+'" w:hAnsi="'+FONT+'" w:cs="'+FONT+'"/><w:sz w:val="22"/><w:szCs w:val="22"/></w:rPr></w:rPrDefault>' +
+    '<w:pPrDefault><w:pPr><w:spacing w:after="100" w:line="259" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults>' +
+    '<w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/><w:rPr><w:rFonts w:ascii="'+FONT+'" w:hAnsi="'+FONT+'" w:cs="'+FONT+'"/></w:rPr></w:style>' +
+    '</w:styles>';
+
+  const contentTypesXml =
+    '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+    '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">' +
+    '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>' +
+    '<Default Extension="xml" ContentType="application/xml"/>' +
+    '<Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>' +
+    '<Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/>' +
+    '<Override PartName="/docProps/core.xml" ContentType="application/vnd.openxmlformats-package.core-properties+xml"/>' +
+    '<Override PartName="/docProps/app.xml" ContentType="application/vnd.openxmlformats-officedocument.extended-properties+xml"/>' +
+    '</Types>';
+
+  const relsXml =
+    '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+    '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+    '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/>' +
+    '<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties" Target="docProps/core.xml"/>' +
+    '<Relationship Id="rId3" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/extended-properties" Target="docProps/app.xml"/>' +
+    '</Relationships>';
+
+  const docRelsXml =
+    '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+    '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+    '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>' +
+    '</Relationships>';
+
+  const coreXml =
+    '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+    '<cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">' +
+    '<dc:title>Grading Report — Principles of Genetic Inheritance</dc:title>' +
+    '<dc:creator>Secure Academic Exam UI</dc:creator>' +
+    '<cp:lastModifiedBy>Secure Academic Exam UI</cp:lastModifiedBy>' +
+    '<dcterms:created xsi:type="dcterms:W3CDTF">'+when.toISOString()+'</dcterms:created>' +
+    '</cp:coreProperties>';
+
+  const appXml =
+    '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+    '<Properties xmlns="http://schemas.openxmlformats.org/officeDocument/2006/extended-properties">' +
+    '<Application>Secure Academic Exam UI</Application></Properties>';
+
+  const files = {
+    '[Content_Types].xml': contentTypesXml,
+    '_rels/.rels': relsXml,
+    'word/document.xml': documentXml,
+    'word/_rels/document.xml.rels': docRelsXml,
+    'word/styles.xml': stylesXml,
+    'docProps/core.xml': coreXml,
+    'docProps/app.xml': appXml
+  };
+
+  const zipBytes = buildZip(files);
+  const blob = new Blob([zipBytes], {type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  const safeName = (STATE.student.name||'Student').replace(/[^a-z0-9]+/gi,'_');
+  a.href = url;
+  a.download = `Genetics_Exam_Grading_Report_${safeName}.docx`;
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  setTimeout(()=>URL.revokeObjectURL(url), 4000);
+}
+
+// helper used inside generateDocx table-row builders (accepts array or string of <w:tc>)
+function row(tcs){ if(Array.isArray(tcs)) tcs = tcs.join(''); return '<w:tr>'+tcs+'</w:tr>'; }
+
+/* expose for quick testing in console */
+window.__exam = { STATE, QUESTIONS, gradeAll, buildZip };
+</script>
+</body>
+</html>
